@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>HoaAn ERP — Lộ Trình ERP Tổng Thể 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet" />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface2: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --fine: #94a3b8;
+      --c1: #dc2626;
+      --c1l: rgba(220, 38, 38, .08);
+      --c1m: rgba(220, 38, 38, .2);
+      --c2: #c2410c;
+      --c2l: rgba(194, 65, 12, .08);
+      --c2m: rgba(194, 65, 12, .2);
+      --c3: #b45309;
+      --c3l: rgba(180, 83, 9, .08);
+      --c3m: rgba(180, 83, 9, .2);
+      --c4: #15803d;
+      --c4l: rgba(21, 128, 61, .08);
+      --c4m: rgba(21, 128, 61, .2);
+      --c5: #1d4ed8;
+      --c5l: rgba(29, 78, 216, .08);
+      --c5m: rgba(29, 78, 216, .2);
+      --c6: #6d28d9;
+      --c6l: rgba(109, 40, 217, .08);
+      --c6m: rgba(109, 40, 217, .2);
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      font-size: 16px;
+      line-height: 1.6
+    }
+
+    /* BANNER */
+    .banner {
+      background: linear-gradient(90deg, #0f172a, #1d4ed8 60%, #6d28d9);
+      color: #fff;
+      text-align: center;
+      padding: 14px 20px;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: .02em
+    }
+
+    /* HERO */
+    .hero {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 60px 24px 48px;
+      text-align: center
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(29, 78, 216, .07);
+      border: 1.5px solid rgba(29, 78, 216, .2);
+      color: #1d4ed8;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 16px;
+      border-radius: 100px;
+      margin-bottom: 24px;
+      letter-spacing: .04em
+    }
+
+    .badge::before {
+      content: '';
+      width: 7px;
+      height: 7px;
+      background: #1d4ed8;
+      border-radius: 50%;
+      animation: blink 2s infinite
+    }
+
+    @keyframes blink {
+
+      0%,
+      100% {
+        opacity: 1
+      }
+
+      50% {
+        opacity: .3
+      }
+    }
+
+    .hero h1 {
+      font-size: clamp(44px, 6.2vw, 78px);
+      font-weight: 900;
+      line-height: 1.07;
+      margin-bottom: 14px
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      background: linear-gradient(135deg, #1d4ed8, #6d28d9);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text
+    }
+
+    .hero-desc {
+      font-size: 20px;
+      color: var(--muted);
+      max-width: 860px;
+      margin: 0 auto 36px;
+      line-height: 1.75
+    }
+
+    .stats {
+      display: flex;
+      justify-content: center;
+      gap: 48px;
+      flex-wrap: wrap
+    }
+
+    .stat-n {
+      font-size: 42px;
+      font-weight: 900;
+      background: linear-gradient(135deg, #1d4ed8, #6d28d9);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text
+    }
+
+    .stat-l {
+      font-size: 14px;
+      color: var(--fine);
+      font-weight: 600;
+      margin-top: 3px
+    }
+
+    /* PRODUCT TYPE */
+    .pt-section {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 48px 24px
+    }
+
+    .sec-label {
+      text-align: center;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: .03em;
+      color: var(--fine);
+      margin-bottom: 6px
+    }
+
+    .sec-title {
+      text-align: center;
+      font-size: 34px;
+      font-weight: 800;
+      margin-bottom: 6px
+    }
+
+    .sec-desc {
+      text-align: center;
+      font-size: 18px;
+      color: var(--muted);
+      margin-bottom: 40px
+    }
+
+    .pt-flow {
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      max-width: 1040px;
+      margin: 0 auto 28px;
+      flex-wrap: wrap
+    }
+
+    .pt-card {
+      flex: 1;
+      min-width: 160px;
+      background: var(--surface2);
+      border: 1.5px solid var(--border);
+      padding: 20px 16px 16px;
+      transition: transform .16s, box-shadow .16s
+    }
+
+    .pt-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, .09)
+    }
+
+    .pt-card:first-child {
+      border-radius: 14px 0 0 14px
+    }
+
+    .pt-card:last-child {
+      border-radius: 0 14px 14px 0
+    }
+
+    .pt-arr {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 6px;
+      font-size: 20px;
+      color: var(--fine);
+      flex-shrink: 0;
+      align-self: center
+    }
+
+    .pt-ico {
+      font-size: 28px;
+      margin-bottom: 10px
+    }
+
+    .pt-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 100px;
+      margin-bottom: 8px
+    }
+
+    .pt-name {
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 4px
+    }
+
+    .pt-code {
+      font-size: 13px;
+      color: var(--fine);
+      font-family: monospace;
+      margin-bottom: 8px
+    }
+
+    .pt-desc {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.6
+    }
+
+    .pt-rm {
+      border-top: 3px solid #059669
+    }
+
+    .pt-rm .pt-tag {
+      background: rgba(5, 150, 105, .1);
+      color: #059669
+    }
+
+    .pt-cp {
+      border-top: 3px solid #2563eb
+    }
+
+    .pt-cp .pt-tag {
+      background: rgba(37, 99, 235, .1);
+      color: #2563eb
+    }
+
+    .pt-sf {
+      border-top: 3px solid #ea580c
+    }
+
+    .pt-sf .pt-tag {
+      background: rgba(234, 88, 12, .1);
+      color: #ea580c
+    }
+
+    .pt-fg {
+      border-top: 3px solid #7c3aed
+    }
+
+    .pt-fg .pt-tag {
+      background: rgba(124, 58, 237, .1);
+      color: #7c3aed
+    }
+
+    .pt-ot {
+      border-top: 3px solid #94a3b8
+    }
+
+    .pt-ot .pt-tag {
+      background: rgba(148, 163, 184, .1);
+      color: #64748b
+    }
+
+    .bom-info {
+      max-width: 1040px;
+      margin: 0 auto;
+      background: rgba(29, 78, 216, .05);
+      border: 1.5px solid rgba(29, 78, 216, .18);
+      border-radius: 12px;
+      padding: 14px 18px;
+      font-size: 16px;
+      color: var(--muted);
+      line-height: 1.65
+    }
+
+    .bom-info strong {
+      color: #1d4ed8
+    }
+
+    /* PROGRESS */
+    .progress-wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 44px 24px 36px
+    }
+
+    .progress-title {
+      text-align: center;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--fine);
+      letter-spacing: .02em;
+      margin-bottom: 12px
+    }
+
+    .pb {
+      background: var(--border);
+      border-radius: 100px;
+      height: 12px;
+      overflow: hidden
+    }
+
+    .pb-fill {
+      height: 100%;
+      border-radius: 100px;
+      width: 62%;
+      background: linear-gradient(90deg, #dc2626 0%, #c2410c 20%, #b45309 38%, #15803d 56%, #1d4ed8 76%, #6d28d9 100%)
+    }
+
+    .pb-labs {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 8px
+    }
+
+    .pb-labs span {
+      font-size: 13px;
+      color: var(--fine);
+      font-weight: 600
+    }
+
+    /* LEGEND */
+    .legend {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 0 24px 44px
+    }
+
+    .leg {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: #fff;
+      border: 1.5px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 100px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, .05)
+    }
+
+    .leg-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%
+    }
+
+    /* TIMELINE */
+    .tl {
+      position: relative;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px 80px
+    }
+
+    .tl::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, transparent, var(--border) 3%, var(--border) 97%, transparent);
+      transform: translateX(-50%)
+    }
+
+    /* PHASE */
+    .phase {
+      position: relative
+    }
+
+    .ph {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+      padding: 32px 0 24px
+    }
+
+    .ph-meta {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .02em;
+      color: var(--fine);
+      margin-bottom: 9px
+    }
+
+    .ph-pill {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 12px 28px;
+      border-radius: 100px;
+      border: 2px solid;
+      font-size: 18px;
+      font-weight: 800;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, .07);
+      transition: transform .16s
+    }
+
+    .ph-pill:hover {
+      transform: scale(1.03)
+    }
+
+    .ph-pill .pi {
+      font-size: 20px
+    }
+
+    .ph-sub {
+      font-size: 13px;
+      font-weight: 600;
+      margin-top: 9px;
+      padding: 4px 13px;
+      border-radius: 100px;
+      background: #fff;
+      border: 1.5px solid var(--border);
+      color: var(--fine)
+    }
+
+    .ph-dot {
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      transform: translateX(-50%);
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 3px solid var(--bg);
+      z-index: 3
+    }
+
+    /* GRID */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      padding-bottom: 16px
+    }
+
+    /* CARD */
+    .card {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      position: relative;
+      box-shadow: 0 1px 6px rgba(0, 0, 0, .05);
+      transition: transform .16s, box-shadow .16s
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, .09)
+    }
+
+    .card.l {
+      margin-right: 16px
+    }
+
+    .card.r {
+      margin-left: 16px
+    }
+
+    .card-h {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px
+    }
+
+    .card-ico {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0
+    }
+
+    .card-t {
+      font-size: 18px;
+      font-weight: 800
+    }
+
+    .card-s {
+      font-size: 13px;
+      color: var(--fine);
+      font-weight: 500;
+      margin-top: 1px;
+      font-family: monospace
+    }
+
+    .card-ul {
+      list-style: none
+    }
+
+    .card-ul li {
+      display: flex;
+      gap: 7px;
+      font-size: 15px;
+      color: var(--muted);
+      padding: 4px 0;
+      border-bottom: 1px solid #f1f5f9;
+      line-height: 1.5;
+      align-items: flex-start
+    }
+
+    .card-ul li:last-child {
+      border-bottom: none
+    }
+
+    .card-ul li::before {
+      content: '›';
+      font-weight: 800;
+      flex-shrink: 0;
+      margin-top: 1px
+    }
+
+    .tag {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 100px
+    }
+
+    .t-done {
+      background: rgba(21, 128, 61, .09);
+      color: #15803d;
+      border: 1.5px solid rgba(21, 128, 61, .22)
+    }
+
+    .t-wip {
+      background: rgba(29, 78, 216, .09);
+      color: #1d4ed8;
+      border: 1.5px solid rgba(29, 78, 216, .22)
+    }
+
+    .t-plan {
+      background: rgba(148, 163, 184, .1);
+      color: #475569;
+      border: 1.5px solid rgba(148, 163, 184, .2)
+    }
+
+    /* phase colours */
+    .p1 .ph-pill {
+      background: var(--c1l);
+      border-color: var(--c1m);
+      color: var(--c1)
+    }
+
+    .p1 .ph-dot {
+      background: var(--c1);
+      box-shadow: 0 0 0 4px var(--c1l)
+    }
+
+    .p1 .card-ico {
+      background: var(--c1l)
+    }
+
+    .p1 .card-ul li::before {
+      color: var(--c1)
+    }
+
+    .p1 .card {
+      border-top: 2.5px solid var(--c1)
+    }
+
+    .p2 .ph-pill {
+      background: var(--c2l);
+      border-color: var(--c2m);
+      color: var(--c2)
+    }
+
+    .p2 .ph-dot {
+      background: var(--c2);
+      box-shadow: 0 0 0 4px var(--c2l)
+    }
+
+    .p2 .card-ico {
+      background: var(--c2l)
+    }
+
+    .p2 .card-ul li::before {
+      color: var(--c2)
+    }
+
+    .p2 .card {
+      border-top: 2.5px solid var(--c2)
+    }
+
+    .p3 .ph-pill {
+      background: var(--c3l);
+      border-color: var(--c3m);
+      color: var(--c3)
+    }
+
+    .p3 .ph-dot {
+      background: var(--c3);
+      box-shadow: 0 0 0 4px var(--c3l)
+    }
+
+    .p3 .card-ico {
+      background: var(--c3l)
+    }
+
+    .p3 .card-ul li::before {
+      color: var(--c3)
+    }
+
+    .p3 .card {
+      border-top: 2.5px solid var(--c3)
+    }
+
+    .p4 .ph-pill {
+      background: var(--c4l);
+      border-color: var(--c4m);
+      color: var(--c4)
+    }
+
+    .p4 .ph-dot {
+      background: var(--c4);
+      box-shadow: 0 0 0 4px var(--c4l)
+    }
+
+    .p4 .card-ico {
+      background: var(--c4l)
+    }
+
+    .p4 .card-ul li::before {
+      color: var(--c4)
+    }
+
+    .p4 .card {
+      border-top: 2.5px solid var(--c4)
+    }
+
+    .p5 .ph-pill {
+      background: var(--c5l);
+      border-color: var(--c5m);
+      color: var(--c5)
+    }
+
+    .p5 .ph-dot {
+      background: var(--c5);
+      box-shadow: 0 0 0 4px var(--c5l)
+    }
+
+    .p5 .card-ico {
+      background: var(--c5l)
+    }
+
+    .p5 .card-ul li::before {
+      color: var(--c5)
+    }
+
+    .p5 .card {
+      border-top: 2.5px solid var(--c5)
+    }
+
+    .p6 .ph-pill {
+      background: var(--c6l);
+      border-color: var(--c6m);
+      color: var(--c6)
+    }
+
+    .p6 .ph-dot {
+      background: var(--c6);
+      box-shadow: 0 0 0 4px var(--c6l)
+    }
+
+    .p6 .card-ico {
+      background: var(--c6l)
+    }
+
+    .p6 .card-ul li::before {
+      color: var(--c6)
+    }
+
+    .p6 .card {
+      border-top: 2.5px solid var(--c6)
+    }
+
+    /* FOOTER */
+    footer {
+      background: #0f172a;
+      color: #64748b;
+      text-align: center;
+      padding: 36px 24px;
+      font-size: 15px
+    }
+
+    footer strong {
+      color: #cbd5e1
+    }
+
+    @media(max-width:640px) {
+      .tl::before {
+        left: 16px
+      }
+
+      .grid {
+        grid-template-columns: 1fr
+      }
+
+      .card.l,
+      .card.r {
+        margin: 0
+      }
+
+      .ph {
+        align-items: flex-start;
+        padding-left: 44px
+      }
+
+      .ph-dot {
+        left: 16px
+      }
+
+      .pt-flow {
+        flex-direction: column
+      }
+
+      .pt-card:first-child {
+        border-radius: 14px 14px 0 0
+      }
+
+      .pt-card:last-child {
+        border-radius: 0 0 14px 14px
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="banner">🏭 HoaAn ERP &nbsp;·&nbsp; Hệ thống ERP sản xuất đa ngành hàng &nbsp;·&nbsp; Lộ Trình Tổng Thể 2026
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="badge">Lộ Trình ERP Tổng Thể · 2026</div>
+    <h1>Lộ Trình <em>ERP Tổng Thể</em><br />HoaAn</h1>
+    <p class="hero-desc">Nền tảng ERP cho doanh nghiệp sản xuất đa mặt hàng: quản trị xuyên suốt từ dữ liệu vật tư, BOM,
+      kế hoạch, mua hàng, sản xuất, kho vận đến báo cáo điều hành theo thời gian thực.</p>
+    <div class="stats">
+      <div>
+        <div class="stat-n">6</div>
+        <div class="stat-l">Giai đoạn</div>
+      </div>
+      <div>
+        <div class="stat-n">28+</div>
+        <div class="stat-l">Màn hình</div>
+      </div>
+      <div>
+        <div class="stat-n">15+</div>
+        <div class="stat-l">Tính năng</div>
+      </div>
+      <div>
+        <div class="stat-n">8+</div>
+        <div class="stat-l">Nhóm nghiệp vụ lõi</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCT TYPES -->
+  <section class="pt-section">
+    <div class="sec-label">Kiến trúc dữ liệu sản phẩm</div>
+    <div class="sec-title">🏗️ Mô Hình Sản Phẩm Đa Cấp Dùng Chung</div>
+    <div class="sec-desc">HoaAn ERP chuẩn hóa 5 nhóm item dùng cho nhiều ngành sản xuất khác nhau, linh hoạt từ nguyên
+      liệu đến thành phẩm.
+    </div>
+
+    <div class="pt-flow">
+      <div class="pt-card pt-rm">
+        <div class="pt-ico">🌿</div>
+        <span class="pt-tag">Nguyên Liệu Thô</span>
+        <div class="pt-name">Nguyên Liệu</div>
+        <div class="pt-code">RM-xxxx</div>
+        <div class="pt-desc">Kim loại, nhựa, hóa chất, bao bì hoặc vật liệu nền khác - mua trực tiếp từ NCC, không có BOM.
+        </div>
+      </div>
+      <div class="pt-card pt-cp">
+        <div class="pt-ico">⚙️</div>
+        <span class="pt-tag">Linh Kiện</span>
+        <div class="pt-name">Linh Kiện</div>
+        <div class="pt-code">CP-xxxx</div>
+        <div class="pt-desc">Cụm chi tiết, chi tiết cơ khí/nhựa/điện - đã qua gia công từ >=1 nguyên liệu.</div>
+      </div>
+      <div class="pt-card pt-sf">
+        <div class="pt-ico">🔩</div>
+        <span class="pt-tag">Bán Thành Phẩm</span>
+        <div class="pt-name">Bán Thành Phẩm</div>
+        <div class="pt-code">SF-xxxx</div>
+        <div class="pt-desc">Bộ phận bán thành phẩm cho công đoạn kế tiếp - có thể lưu riêng theo khu vực/kho trung gian.
+        </div>
+      </div>
+      <div class="pt-card pt-fg">
+        <div class="pt-ico">🏆</div>
+        <span class="pt-tag">Thành Phẩm</span>
+        <div class="pt-name">Thành Phẩm</div>
+        <div class="pt-code">FG-xxxx</div>
+        <div class="pt-desc">Sản phẩm hoàn chỉnh sẵn sàng bán ra thị trường - quản lý theo phiên bản, quy cách và tiêu
+          chuẩn chất lượng.
+        </div>
+      </div>
+      <div class="pt-card pt-ot">
+        <div class="pt-ico">📦</div>
+        <span class="pt-tag">Hỗn Hợp / Khác</span>
+        <div class="pt-name">Phụ kiện</div>
+        <div class="pt-code">OT-xxxx</div>
+        <div class="pt-desc">Phụ liệu, phụ kiện, bao bì và hạng mục đặc thù ngành - có thể kết hợp linh hoạt trong BOM.
+        </div>
+      </div>
+    </div>
+
+    <div class="bom-info">
+      💡 <strong>BOM phân cấp đa tầng:</strong> Hệ thống MRP tự động duyệt toàn bộ cây BOM (FG → Bán TP → Linh kiện →
+      NVL) để tính nhu cầu thực tế theo từng đơn hàng/kế hoạch - <strong>không cần tính thủ công</strong>. Chỉ 1 BOM
+      ACTIVE cho mỗi SKU tại một thời điểm.
+    </div>
+  </section>
+
+  <!-- PROGRESS -->
+  <div class="progress-wrap">
+    <div class="progress-title">Tiến độ tổng thể — ~62% hoàn thành</div>
+    <div class="pb">
+      <div class="pb-fill"></div>
+    </div>
+    <div class="pb-labs">
+      <span>Giai đoạn 1 ✅</span>
+      <span>Giai đoạn 2 ✅</span>
+      <span>Giai đoạn 3 ✅</span>
+      <span>Giai đoạn 4 ✅</span>
+      <span>Giai đoạn 5 🔄</span>
+      <span>Giai đoạn 6 ⏳</span>
+    </div>
+  </div>
+
+  <!-- LEGEND -->
+  <div class="legend">
+    <div class="leg">
+      <div class="leg-dot" style="background:#15803d"></div>Hoàn thành ✅
+    </div>
+    <div class="leg">
+      <div class="leg-dot" style="background:#1d4ed8"></div>Đang phát triển 🔄
+    </div>
+    <div class="leg">
+      <div class="leg-dot" style="background:#94a3b8"></div>Kế hoạch ⏳
+    </div>
+  </div>
+
+  <!-- TIMELINE -->
+  <div class="tl">
+
+    <!-- ═══ GIAI ĐOẠN 1 ═══ -->
+    <div class="phase p1">
+      <div class="ph">
+        <div class="ph-meta">Giai đoạn 1 · Quý 1 2026 · Tháng 1–2</div>
+        <div class="ph-pill"><span class="pi">🏗️</span>Nền Tảng Dữ Liệu Gốc</div>
+        <div class="ph-sub">✅ Hoàn thành</div>
+        <div class="ph-dot"></div>
+      </div>
+      <div class="grid">
+        <div class="card l">
+          <span class="tag t-done">✅ Xong</span>
+          <div class="card-h">
+            <div class="card-ico">🏭</div>
+            <div>
+              <div class="card-t">Quản lý Kho hàng</div>
+              <div class="card-s">/warehouses</div>
+            </div>
+          </div>
+          <ul class="card-ul">
+            <li>CRUD 3 kho: WH01 Nguyên vật liệu, WH02 Thành phẩm, WH03 Bán TP</li>
+            <li>Tồn kho theo từng kho, cảnh báo dưới mức an toàn</li>
+          </ul>
+        </div>
+        <div class="card r">
+          <span class="tag t-done">✅ Xong</span>
+          <div class="card-h">
+            <div class="card-ico">📦</div>
+            <div>
+              <div class="card-t">Danh mục Hàng hóa</div>
+              <div class="card-s">/engineering/items</div>
+            </div>
+          </div>
+          <ul class="card-ul">
+            <li>5 loại item: Nguyên liệu, Linh kiện, Bán TP, Thành phẩm, Khác</li>
+            <li>Ảnh sản phẩm, đơn vị tính, tỷ lệ hao hụt, tồn kho an toàn</li>
+            <li>Liên kết đa nhà cung cấp (giá + leadtime per NCC)</li>
+          </ul>
+        </div>
+        <div class="card l">
+          <span class="tag t-done">✅ Xong</span>
+          <div class="card-h">
+            <div class="card-ico">🤝</div>
+            <div>
+              <div class="card-t">Nhà Cung Cấp</div>
+              <div class="card-s">/vendors</div>
+            </div>
+          </div>
+          <ul class="card-ul">
+            <li>Danh sách NCC, độ tin cậy HIGH / MEDIUM / LOW</li>
+            <li>Thông tin liên hệ, ngân hàng, địa chỉ</li>
+          </ul>
+        </div>
+        <div class="card r">
+          <span class="tag t-done">✅ Xong</span>
+          <div class="card-h">
+            <div class="card-ico">👥</div>
+            <div>
+              <div class="card-t">Khách Hàng</div>
+              <div class="card-s">/sales/customers</div>
+            </div>
+          </div>
+          <ul class="card-ul">
+            <li>Khách hàng nội địa & xuất khẩu, điều kiện thanh toán</li>
+            <li>Lịch sử đơn hàng theo từng khách</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ GIAI ĐOẠN 2 ═══ -->
+    <div class="phase p2">
+      <div class="ph">
+        <div class="ph-meta">Giai đoạn 2 · Quý 1 2026 · Tháng 2</div>
+        <div class="ph-pill"><span class="pi">⚙️</span>Định Mức Sản Phẩm (BOM)</div>
+        <div class="ph-sub">✅ Hoàn thành</div>
+        <div class="ph-dot"></div>
+      </div>
+      <div class="grid">
+        <div class="card l">
+          <span class="tag t-done">✅ Xong</span>
+          <div class="card-h">
+            <div class="card-ico">📋</div>
+            <div>
+              <div class="card-t">BOM Header & Phiên bản</div>
+              <div class="card-s">/engineering/bom</div>
+            </div>
+          </div>
+          <ul class="card-ul">
+            <li>Quản lý phiên bản BOM (v1.0, v2.0…) per sản phẩm</li>
+            <li>Chỉ 1 BOM ACTIVE tại 1 thời điểm, tự INACTIVE khi kích hoạt mới</li>
+          </ul>
+        </div>
+        <div class="card r">
+          <span class="tag t-done">✅ Xong</span>
+          <div class="card-h">
+            <div class="card-ico">🔗</div>
+            <div>
+              <div class="card-t">Chi Tiết Dòng Vật Tư</div>
+              <div class="card-s">BOM Line</div>
+            </div>
+          </div>
+          <ul class="card-ul">
+            <li>Dòng BOM hỗ trợ mọi loại item (NVL, Linh kiện, Bán TP)</li>
+            <li>Số lượng, hao hụt, NCC ưu tiên, tồn kho real-time</li>
+            <li>Ma trận BOM: so sánh nhiều thành phẩm cùng lúc</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ GIAI ĐOẠN 3 ═══ -->
+    <div class="phase p3">
+      <div class="ph">
+        <div class="ph-meta">Giai đoạn 3 · Quý 1–2 2026 · Tháng 2–3</div>
+        <div class="ph-pill"><span class="pi">🏭</span>Bán Hàng · Sản Xuất · MRP</div>
+        <div class="ph-sub">✅ Hoàn thành</div>
+        <div class="ph-dot"></div>
+      </div>
+      <div class="grid">
+        <div class="card l">
+          <span class="tag t-done">✅ Xong</span>
+          <div class="card-h">
+            <div class="card-ico">🛒</div>
+            <div>
+              <div class="card-t">Đơn Bán Hàng</div>
+              <div class="card-s">/sales/orders</div>
+            </div>
+          </div>
+          <ul class="card-ul">
+            <li>Tạo đơn hàng, ngày giao dự kiến & thực tế</li>
+            <li>Luồng: Nháp → Chờ → Xác nhận → Giao hàng → Hoàn tất</li>
+            <li>Tạo Lệnh sản xuất từ đơn hàng (1 đơn → nhiều lệnh)</li>
+          </ul>
+        </div>
+        <div class="card r">
+          <span class="tag t-done">✅ Xong</span>
+          <div class="card-h">
+            <div class="card-ico">🔧</div>
+            <div>
+              <div class="card-t">Lệnh Sản Xuất (LSX)</div>
+              <div class="card-s">/production</div>
+            </div>
+          </div>
+          <ul class="card-ul">
+            <li>Sản xuất nhiều sản phẩm cùng lúc, theo dõi năng suất/ngày</li>
+            <li>Luồng 5 bước: Nháp → YC Xuất kho → Chuẩn bị → Sản xuất → Hoàn thành</li>
+            <li>Thông báo đồng thời đến Kho, Mua hàng, Sản xuất</li>
+          </ul>
+        </div>
+        <div class="card l">
+          <span class="tag t-done">✅ Xong</span>
+          <div class="card-h">
+            <div class="card-ico">🧠</div>
+            <div>
+              <div class="card-t">Tính Nhu Cầu Vật Tư (MRP)</div>
+              <div class="card-s">/mrp</div>
+            </div>
+          </div>
+          <ul class="card-ul">
+            <li>Duyệt BOM phân cấp, tính nhu cầu đến tận nguyên liệu cấp 1</li>
+            <li>Trạng thái: Đủ / Thiếu / Đang về / Đã đặt — tạo PR ngay từ MRP</li>
+          </ul>
+        </div>
+        <div class="card r">
+          <span class="tag t-done">✅ Xong</span>
+          <div class="card-h">
+            <div class="card-ico">📅</div>
+            <div>
+              <div class="card-t">Kế Hoạch Nguyên Vật Liệu</div>
+              <div class="card-s">/material-planning</div>
+            </div>
+          </div>
+          <ul class="card-ul">
+            <li>Lập kế hoạch mua NVL theo kỳ sản xuất</li>
+            <li>Liên kết với Lệnh sản xuất, luồng: Nháp → Xác nhận → Hoàn tất</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ GIAI ĐOẠN 4 ═══ -->
+    <div class="phase p4">
+      <div class="ph">
+        <div class="ph-meta">Giai đoạn 4 · Quý 2 2026 · Tháng 3</div>
+        <div class="ph-pill"><span class="pi">🛍️</span>Mua Hàng — Yêu Cầu &amp; Đơn Đặt Hàng</div>
+        <div class="ph-sub">✅ Hoàn thành</div>
+        <div class="ph-dot"></div>
+      </div>
+      <div class="grid">
+        <div class="card l">
+          <span class="tag t-done">✅ Xong</span>
+          <div class="card-h">
+            <div class="card-ico">📝</div>
+            <div>
+              <div class="card-t">Phiếu Yêu Cầu Mua (PR)</div>
+              <div class="card-s">/purchasing · PR-YYMM-NNN</div>
+            </div>
+          </div>
+          <ul class="card-ul">
+            <li>Tạo tự động từ MRP hoặc thủ công</li>
+            <li>Luồng duyệt, theo dõi đặt hàng từng dòng (đặt 1 phần)</li>
+          </ul>
+        </div>
+        <div class="card r">
+          <span class="tag t-done">✅ Xong</span>
+          <div class="card-h">
+            <div class="card-ico">🏷️</div>
+            <div>
+              <div class="card-t">Đơn Đặt Hàng NCC (PO)</div>
+              <div class="card-s">/purchasing/po · PO-YYMM-NNN</div>
+            </div>
+          </div>
+          <ul class="card-ul">
+            <li>Tạo từ Phiếu YC hoặc độc lập, gửi NCC → NCC xác nhận</li>
+            <li>Cập nhật số lượng đã nhận, tự đóng PO khi nhận đủ 100%</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ GIAI ĐOẠN 5 ═══ -->
+    <div class="phase p5">
+      <div class="ph">
+        <div class="ph-meta">Giai đoạn 5 · Quý 2 2026 · Tháng 3–4</div>
+        <div class="ph-pill"><span class="pi">📦</span>Vận Hành Kho</div>
+        <div class="ph-sub">🔄 Đang phát triển</div>
+        <div class="ph-dot"></div>
+      </div>
+      <div class="grid">
+        <div class="card l">
+          <span class="tag t-done">✅ Xong</span>
+          <div class="card-h">
+            <div class="card-ico">📥</div>
+            <div>
+              <div class="card-t">Phiếu Nhập Kho (PN)</div>
+              <div class="card-s">/warehouse/receipt · PN-NNN</div>
+            </div>
+          </div>
+          <ul class="card-ul">
+            <li>Nhập từ đơn mua hàng hoặc sản xuất hoàn thành</li>
+            <li>Tự cộng tồn kho khi duyệt hoàn thành</li>
+          </ul>
+        </div>
+        <div class="card r">
+          <span class="tag t-done">✅ Xong</span>
+          <div class="card-h">
+            <div class="card-ico">📤</div>
+            <div>
+              <div class="card-t">Phiếu Xuất Kho (PX)</div>
+              <div class="card-s">/warehouse/issue · PX-NNN</div>
+            </div>
+          </div>
+          <ul class="card-ul">
+            <li>Xuất cho sản xuất, bán hàng hoặc nội bộ</li>
+            <li>Kiểm tra tồn kho trước khi duyệt, trừ kho khi xuất</li>
+          </ul>
+        </div>
+        <div class="card l">
+          <span class="tag t-done">✅ Xong</span>
+          <div class="card-h">
+            <div class="card-ico">🔄</div>
+            <div>
+              <div class="card-t">Phiếu Điều Chuyển (TR)</div>
+              <div class="card-s">/warehouse/transfer · TR-NNN</div>
+            </div>
+          </div>
+          <ul class="card-ul">
+            <li>Chuyển hàng giữa các kho (WH01 ↔ WH02 ↔ WH03)</li>
+            <li>Cộng trừ tồn kho đồng thời, atomic update</li>
+          </ul>
+        </div>
+        <div class="card r">
+          <span class="tag t-wip">🔄 Đang làm</span>
+          <div class="card-h">
+            <div class="card-ico">🔍</div>
+            <div>
+              <div class="card-t">Kiểm Kê Kho</div>
+              <div class="card-s">/warehouse/stock-take</div>
+            </div>
+          </div>
+          <ul class="card-ul">
+            <li>Tạo phiếu kiểm kê định kỳ, nhập số lượng thực tế</li>
+            <li>So sánh tồn thực tế vs sổ sách, tạo phiếu điều chỉnh</li>
+          </ul>
+        </div>
+        <div class="card l">
+          <span class="tag t-wip">🔄 Đang làm</span>
+          <div class="card-h">
+            <div class="card-ico">⚖️</div>
+            <div>
+              <div class="card-t">Điều Chỉnh Tồn Kho</div>
+              <div class="card-s">/warehouse/adjustment</div>
+            </div>
+          </div>
+          <ul class="card-ul">
+            <li>Tăng/giảm tồn thủ công có kiểm soát (hư hỏng, hao hụt…)</li>
+            <li>Audit trail đầy đủ, không thể xóa</li>
+          </ul>
+        </div>
+        <div class="card r">
+          <span class="tag t-wip">🔄 Đang làm</span>
+          <div class="card-h">
+            <div class="card-ico">📜</div>
+            <div>
+              <div class="card-t">Sổ Cái Kho</div>
+              <div class="card-s">/warehouse/ledger</div>
+            </div>
+          </div>
+          <ul class="card-ul">
+            <li>Toàn bộ lịch sử giao dịch kho, lọc theo vật tư/kho/ngày</li>
+            <li>Số dư đầu kỳ / phát sinh / cuối kỳ, xuất Excel</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ GIAI ĐOẠN 6 ═══ -->
+    <div class="phase p6">
+      <div class="ph">
+        <div class="ph-meta">Giai đoạn 6 · Quý 3 2026 · Tháng 5–6</div>
+        <div class="ph-pill"><span class="pi">📈</span>Báo Cáo · Tích Hợp · Mở Rộng</div>
+        <div class="ph-sub">⏳ Kế hoạch</div>
+        <div class="ph-dot"></div>
+      </div>
+      <div class="grid">
+        <div class="card l">
+          <span class="tag t-plan">⏳ Kế hoạch</span>
+          <div class="card-h">
+            <div class="card-ico">📊</div>
+            <div>
+              <div class="card-t">Báo Cáo & Phân Tích</div>
+              <div class="card-s">/reports</div>
+            </div>
+          </div>
+          <ul class="card-ul">
+            <li>Doanh số, nhập-xuất-tồn, hiệu suất sản xuất</li>
+            <li>Xuất báo cáo PDF / Excel từng module</li>
+          </ul>
+        </div>
+        <div class="card r">
+          <span class="tag t-plan">⏳ Kế hoạch</span>
+          <div class="card-h">
+            <div class="card-ico">📥</div>
+            <div>
+              <div class="card-t">Import & Export Hàng Loạt</div>
+              <div class="card-s">Excel · BullMQ Queue</div>
+            </div>
+          </div>
+          <ul class="card-ul">
+            <li>Import & Export Item Master, BOM lines, tồn kho đầu kỳ từ Excel</li>
+            <li>Queue async (BullMQ + Redis) — tiến trình real-time</li>
+          </ul>
+        </div>
+        <div class="card l">
+          <span class="tag t-plan">⏳ Kế hoạch</span>
+          <div class="card-h">
+            <div class="card-ico">🔔</div>
+            <div>
+              <div class="card-t">Thông Báo Tự Động</div>
+              <div class="card-s">Email · Push Notify</div>
+            </div>
+          </div>
+          <ul class="card-ul">
+            <li>Email PO gửi NCC tự động, cảnh báo tồn kho thấp</li>
+            <li>Đẩy thông báo đồng thời đến Kho, SX, Mua hàng</li>
+          </ul>
+        </div>
+        <div class="card r">
+          <span class="tag t-plan">⏳ Kế hoạch</span>
+          <div class="card-h">
+            <div class="card-ico">👤</div>
+            <div>
+              <div class="card-t">Phân Quyền Người Dùng</div>
+              <div class="card-s">Roles & Permissions</div>
+            </div>
+          </div>
+          <ul class="card-ul">
+            <li>Roles: Admin, Kho, Sản xuất, Mua hàng, Kinh doanh</li>
+            <li>Phân quyền theo module và hành động (CRUD)</li>
+          </ul>
+        </div>
+        <div class="card l">
+          <span class="tag t-plan">⏳ Kế hoạch</span>
+          <div class="card-h">
+            <div class="card-ico">🐋</div>
+            <div>
+              <div class="card-t">Triển Khai Lên AWS</div>
+              <div class="card-s">S3 · RDS · CI/CD</div>
+            </div>
+          </div>
+          <ul class="card-ul">
+            <li>Lưu ảnh trên AWS (S3 + cấu hình quyền truy cập)</li>
+            <li>Deploy API/Web lên AWS, thiết lập HTTPS (ALB/Ingress)</li>
+            <li>Thiết lập lưu trữ dữ liệu trên AWS: DB (RDS PostgreSQL) + Redis (ElastiCache)</li>
+            <li>Auto-migrate khi deploy, GitHub Actions CI/CD</li>
+          </ul>
+        </div>
+        <div class="card r">
+          <span class="tag t-plan">⏳ Kế hoạch</span>
+          <div class="card-h">
+            <div class="card-ico">📱</div>
+            <div>
+              <div class="card-t">Ứng Dụng Mobile (PWA)</div>
+              <div class="card-s">Kho di động</div>
+            </div>
+          </div>
+          <ul class="card-ul">
+            <li>Giao diện kho tối ưu cho nhân viên điện thoại</li>
+            <li>Quét mã QR / barcode nhập kho nhanh</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end .tl -->
+
+  <footer>
+    <p><strong>HoaAn ERP</strong> — Hệ thống ERP sản xuất đa ngành hàng</p>
+    <p style="margin-top:8px">NestJS + Prisma + PostgreSQL &nbsp;·&nbsp; React + Vite + TailwindCSS &nbsp;·&nbsp; Docker
+      + Redis</p>
+    <p style="margin-top:8px;font-size:11px;opacity:.5">Lộ trình v2.1 · Tháng 3/2026 · Chỉ dùng nội bộ</p>
+  </footer>
+
+</body>
+
+</html>
